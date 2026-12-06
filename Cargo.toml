@@ -1,6 +1,9 @@
 [package]
 name = "named-file"
+description = "Encapsulates std::fs::File and its name"
 version = "0.1.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ultimaweapon/named-file"
 edition = "2024"
 
 [dependencies]
