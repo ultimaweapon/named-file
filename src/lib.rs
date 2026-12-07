@@ -26,6 +26,18 @@ where
     }
 }
 
+impl<T> PartialEq for NamedFile<T>
+where
+    T: AsRef<Path>,
+{
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.name.as_ref() == other.name.as_ref()
+    }
+}
+
+impl<T> Eq for NamedFile<T> where T: AsRef<Path> {}
+
 impl<T> Deref for NamedFile<T> {
     type Target = File;
 
