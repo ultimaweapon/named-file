@@ -1,5 +1,6 @@
 //! Provides [NamedFile], which encapsulates [File] and its name.
 use std::borrow::Borrow;
+use std::cmp::Ordering;
 use std::fs::File;
 use std::hash::{Hash, Hasher};
 use std::ops::{Deref, DerefMut};
@@ -49,6 +50,26 @@ where
 }
 
 impl<T> Eq for NamedFile<T> where T: AsRef<Path> {}
+
+impl<T> PartialOrd for NamedFile<T>
+where
+    T: AsRef<Path>,
+{
+    #[inline]
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        self.name.as_ref().partial_cmp(other.name.as_ref())
+    }
+}
+
+impl<T> Ord for NamedFile<T>
+where
+    T: AsRef<Path>,
+{
+    #[inline]
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.name.as_ref().cmp(other.name.as_ref())
+    }
+}
 
 impl<T> Hash for NamedFile<T>
 where
