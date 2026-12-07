@@ -1,5 +1,6 @@
 //! Provides [NamedFile], which encapsulates [File] and its name.
 use std::fs::File;
+use std::hash::{Hash, Hasher};
 use std::ops::{Deref, DerefMut};
 use std::path::Path;
 
@@ -37,6 +38,16 @@ where
 }
 
 impl<T> Eq for NamedFile<T> where T: AsRef<Path> {}
+
+impl<T> Hash for NamedFile<T>
+where
+    T: AsRef<Path>,
+{
+    #[inline]
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.name.as_ref().hash(state);
+    }
+}
 
 impl<T> Deref for NamedFile<T> {
     type Target = File;
