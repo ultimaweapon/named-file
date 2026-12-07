@@ -1,7 +1,7 @@
 # Named File
 [![Crates.io Version](https://img.shields.io/crates/v/named-file)](https://crates.io/crates/named-file)
 
-This small crate provides `NamedFile`, which encapsulates `std::fs::File` and its name.
+This small crate provides `NamedFile`, which encapsulates `std::fs::File` and its name. The `NamedFile` is comparable using its name and can be a key in any collections.
 
 ## Breaking changes in 0.2
 

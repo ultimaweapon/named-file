@@ -1,4 +1,6 @@
 //! Provides [NamedFile], which encapsulates [File] and its name.
+//!
+//! The [NamedFile] is comparable using its name and can be a key in any collections.
 use std::borrow::Borrow;
 use std::cmp::Ordering;
 use std::fs::File;
