@@ -1,4 +1,5 @@
 //! Provides [NamedFile], which encapsulates [File] and its name.
+use std::borrow::Borrow;
 use std::fs::File;
 use std::hash::{Hash, Hasher};
 use std::ops::{Deref, DerefMut};
@@ -23,6 +24,16 @@ where
     /// Returns `name` that was passed to [Self::new()].
     #[inline]
     pub fn name(&self) -> &Path {
+        self.name.as_ref()
+    }
+}
+
+impl<T> Borrow<Path> for NamedFile<T>
+where
+    T: AsRef<Path>,
+{
+    #[inline]
+    fn borrow(&self) -> &Path {
         self.name.as_ref()
     }
 }
