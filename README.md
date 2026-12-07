@@ -3,6 +3,11 @@
 
 This small crate provides `NamedFile`, which encapsulates `std::fs::File` and its name.
 
+## Breaking changes in 0.2
+
+- `NamedFile::new` now requires `T` to implement `AsRef<Path>`.
+- `NamedFile` no longer implement `AsRef<Path>`. Use `NamedFile::name` to access the name instead.
+
 ## License
 
 This project is licensed under either of

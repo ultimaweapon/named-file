@@ -4,18 +4,25 @@ use std::ops::{Deref, DerefMut};
 use std::path::Path;
 
 /// Encapsulates [File] with `T` as its name.
-///
-/// The encapsulated name can be accessed with [AsRef].
 pub struct NamedFile<T> {
     file: File,
     name: T,
 }
 
-impl<T> NamedFile<T> {
+impl<T> NamedFile<T>
+where
+    T: AsRef<Path>,
+{
     /// Create a new [NamedFile].
     #[inline]
     pub fn new(file: File, name: T) -> Self {
         Self { file, name }
+    }
+
+    /// Returns `name` that was passed to [Self::new()].
+    #[inline]
+    pub fn name(&self) -> &Path {
+        self.name.as_ref()
     }
 }
 
@@ -32,15 +39,5 @@ impl<T> DerefMut for NamedFile<T> {
     #[inline]
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.file
-    }
-}
-
-impl<T> AsRef<Path> for NamedFile<T>
-where
-    T: AsRef<Path>,
-{
-    #[inline]
-    fn as_ref(&self) -> &Path {
-        self.name.as_ref()
     }
 }
