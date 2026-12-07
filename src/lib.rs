@@ -58,6 +58,7 @@ where
     T: AsRef<Path>,
 {
     #[inline]
+    #[allow(clippy::non_canonical_partial_ord_impl)] // We want to forward implementation.
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         self.name.as_ref().partial_cmp(other.name.as_ref())
     }
